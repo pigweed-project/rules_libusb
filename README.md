@@ -15,7 +15,7 @@ projects are not explicitly supported.
 
 Add rules_libusb to your `MODULE.bazel` file:
 ```python
-bazel_dep(name = "rules_libusb", version = "0.1.0-rc2")
+bazel_dep(name = "rules_libusb", version = "0.1.0")
 
 libusb = use_extension("@rules_libusb//:extensions.bzl", "libusb")
 # Versioning constraints are optional.
@@ -100,3 +100,8 @@ bazelisk run //tools:update_versions
 ```
 Then run the `cp` command printed in the output to update `versions.json` in
 the workspace.
+
+## Creating a new release
+
+*(Googlers only)* If you are a Googler making a release, see
+http://go/pwi-cookbook#bcr.
