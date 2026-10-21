@@ -1,0 +1,52 @@
+# Copyright 2026 The Pigweed Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License"); you may not
+# use this file except in compliance with the License. You may obtain a copy of
+# the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+# WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+# License for the specific language governing permissions and limitations under
+# the License.
+
+bcr_test_module:
+  module_path: examples/basic_usage
+  matrix:
+    linux_platform: ["debian10", "ubuntu2004"]
+    bazel:
+      - 8.x
+      - 9.x
+  tasks:
+    run_linux_test_module:
+      name: "Build linux test"
+      platform: ${{ linux_platform }}
+      bazel: ${{ bazel }}
+      build_flags:
+        - "--copt=-pthread"
+        - "--linkopt=-pthread"
+      build_targets:
+        - "@libusb//:libusb_dynamic"
+        - "//:example"
+    run_windows_test_module:
+      name: "Build Windows test"
+      platform: "windows"
+      bazel: ${{ bazel }}
+      build_flags:
+        - "--copt=-DHAVE_STRUCT_TIMESPEC=1"
+      test_flags:
+        - "--copt=-DHAVE_STRUCT_TIMESPEC=1"
+      build_targets:
+        - "@libusb//:libusb_dynamic"
+      test_targets:
+        - "//:example"
+    run_macos_test_module:
+      name: "Run macOS test"
+      platform: "macos"
+      bazel: ${{ bazel }}
+      build_targets:
+        - "@libusb//:libusb_dynamic"
+      test_targets:
+        - "//:example"
